@@ -964,8 +964,7 @@ function runGateAction(action) {
   else document.getElementById('part2').scrollIntoView({behavior: 'smooth'});
 }
 function requestGate(action) {
-  // 一度通っていればその日は広告を再表示せず、そのまま目的の内容を表示する
-  if (gatePassed()) { runGateAction(action); return; }
+  // 1日1回ではなく、押すたびに広告を挟む
   pendingGateAction = action;
   openGate();
 }
@@ -1011,7 +1010,6 @@ function passGate() {
   pendingGateAction = null;
   runGateAction(action || 'ranking');
 }
-if (gatePassed()) showPart2();
 // 自分のタイプ登録: 生年月日と血液型だけをlocalStorageに保存する
 // （サーバー送信なし）。日付が変わっても保持され、翌日以降のページでも
 // 「あなたのランキングを見る」ボタン1つでその日の結果が見られる。
@@ -1106,8 +1104,7 @@ function toggleAxis(id) {
     btn.textContent = btn.textContent.replace('を閉じる', 'を見る');
     return;
   }
-  // 星座・干支・血液型の順位を見る場合も、軸ごとに広告を挟む
-  if (axisAdPassed.has(id)) { openAxis(id); return; }
+  // 星座・干支・血液型の順位も、開くたびに広告を挟む
   pendingGateAction = 'axis:' + id;
   openGate();
 }
