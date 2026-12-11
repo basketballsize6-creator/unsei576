@@ -794,6 +794,19 @@ max-width:560px;width:100%;margin:auto 0}
 <button class="btn rank-toggle" id="rank-toggle" onclick="toggleRanks()">31位〜576位をすべて見る</button>
 </div>
 
+<div class="card"><h2>💬 もっと詳しく知りたい人へ</h2>
+<p>順位が振るわなかった日も、プロの占い師に直接相談できます。文字で気軽に相談できるチャット占いと、声でじっくり話す電話占い、お好みのほうをどうぞ。</p>
+<div class="pro-grid">
+<div class="pro-card"><h3>💬 チャット占い</h3>
+<p>文字だけなので、通勤中や寝る前でも気軽にどうぞ。周りに聞かれたくない相談にも向いています。</p>
+<a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BIO5F+D2XWAA+5SGG+5YJRM" target="_blank" rel="sponsored nofollow noopener">チャット占いを見てみる</a>
+<p class="small">PR</p></div>
+<div class="pro-card"><h3>📞 電話占い</h3>
+<p>プロの占い師と電話で直接話せます。声のトーンまで伝わるので、複雑な悩みや込み入った相談にも向いています。</p>
+<a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BIO5F+DCGTYQ+2PEO+BWVTE" target="_blank" rel="sponsored nofollow noopener">ココナラ電話占いを見てみる</a>
+<p class="small">PR</p></div>
+</div></div>
+
 <div class="card"><h2>⭐ 星座だけの集計順位</h2>
 <button class="btn rank-toggle" id="axis-sign-toggle" onclick="toggleAxis('axis-sign')">星座の順位を見る</button>
 <div id="axis-sign" class="axis-body"><table><tr><td>1位</td><td><span class='telem'><span class='ticon' style='color:#8c9eff'>♓</span><span style='color:#8c9eff'>魚座</span></span></td></tr>
@@ -831,19 +844,6 @@ max-width:560px;width:100%;margin:auto 0}
 <tr><td>3位</td><td><span class='telem'><span style='color:#4da3ff'>A型</span></span></td><td>★★</td></tr>
 <tr><td>4位</td><td><span class='telem'><span style='color:#ffca28'>O型</span></span></td><td>★</td></tr></table></div></div>
 </div><!-- /#part2 -->
-
-<div class="card"><h2>💬 もっと詳しく知りたい人へ</h2>
-<p>順位が振るわなかった日も、プロの占い師に直接相談できます。文字で気軽に相談できるチャット占いと、声でじっくり話す電話占い、お好みのほうをどうぞ。</p>
-<div class="pro-grid">
-<div class="pro-card"><h3>💬 チャット占い</h3>
-<p>文字だけなので、通勤中や寝る前でも気軽にどうぞ。周りに聞かれたくない相談にも向いています。</p>
-<a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BIO5F+D2XWAA+5SGG+5YJRM" target="_blank" rel="sponsored nofollow noopener">チャット占いを見てみる</a>
-<p class="small">PR</p></div>
-<div class="pro-card"><h3>📞 電話占い</h3>
-<p>プロの占い師と電話で直接話せます。声のトーンまで伝わるので、複雑な悩みや込み入った相談にも向いています。</p>
-<a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BIO5F+DCGTYQ+2PEO+BWVTE" target="_blank" rel="sponsored nofollow noopener">ココナラ電話占いを見てみる</a>
-<p class="small">PR</p></div>
-</div></div>
 
 <div class="ad">広告枠</div>
 
@@ -948,6 +948,7 @@ function runGateAction(action) {
   if (action === 'lookup') doLookup();
   else if (action === 'other-lookup') doOtherLookup();
   else if (action === 'rank-detail') showRankDetail(pendingRankDetail);
+  else if (action && action.startsWith('axis:')) openAxis(action.slice(5));
   else if (action && action.endsWith('-celeb')) showCelebrities(action);
   else document.getElementById('part2').scrollIntoView({behavior: 'smooth'});
 }
@@ -1073,12 +1074,26 @@ function deleteProfile() {
   showLookupForm();
 }
 initProfile();
+const axisAdPassed = new Set();
+function openAxis(id) {
+  const body = document.getElementById(id);
+  const btn = document.getElementById(id + '-toggle');
+  body.style.display = 'block';
+  btn.textContent = btn.textContent.replace('を見る', 'を閉じる');
+  axisAdPassed.add(id);
+}
 function toggleAxis(id) {
   const body = document.getElementById(id);
   const btn = document.getElementById(id + '-toggle');
-  const open = body.style.display === 'block';
-  body.style.display = open ? 'none' : 'block';
-  btn.textContent = btn.textContent.replace(open ? 'を閉じる' : 'を見る', open ? 'を見る' : 'を閉じる');
+  if (body.style.display === 'block') {
+    body.style.display = 'none';
+    btn.textContent = btn.textContent.replace('を閉じる', 'を見る');
+    return;
+  }
+  // 星座・干支・血液型の順位を見る場合も、軸ごとに広告を挟む
+  if (axisAdPassed.has(id)) { openAxis(id); return; }
+  pendingGateAction = 'axis:' + id;
+  openGate();
 }
 function toggleRanks() {
   const rest = document.getElementById('rank-rest');
