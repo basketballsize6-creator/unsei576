@@ -221,6 +221,7 @@ box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;display:none}
 <div id="part2">
 <div class="card"><h2>576タイプ ランキング</h2>
 <p class="small">タイプをタップすると、そのタイプのラッキーカラー／アイテムが見られます。</p>
+<button class="btn rank-toggle" id="rank-toggle-top" style="display:none" onclick="toggleRanks()">11位〜576位を閉じる</button>
 <table><tr id='rank-1' class='rank-row' onclick="rankRowClick(1)" title='タップでこのタイプの詳細を見る'><td>1位</td><td><span class='telem'><span class='ticon' style='color:#8c9eff'>♓</span><span style='color:#8c9eff'>魚座</span></span> × <span class='telem'><span style='color:#b07fff'>AB型</span></span> × <span class='telem'><span class='ticon' style='color:#ffb7c5'>🐰</span><span style='color:#ffb7c5'>卯年</span></span></td><td class='rank-arrow'>›</td></tr>
 <tr id='rank-2' class='rank-row' onclick="rankRowClick(2)" title='タップでこのタイプの詳細を見る'><td>2位</td><td><span class='telem'><span class='ticon' style='color:#8c9eff'>♓</span><span style='color:#8c9eff'>魚座</span></span> × <span class='telem'><span style='color:#b07fff'>AB型</span></span> × <span class='telem'><span class='ticon' style='color:#e07a5f'>🐴</span><span style='color:#e07a5f'>午年</span></span></td><td class='rank-arrow'>›</td></tr>
 <tr id='rank-3' class='rank-row' onclick="rankRowClick(3)" title='タップでこのタイプの詳細を見る'><td>3位</td><td><span class='telem'><span class='ticon' style='color:#8c9eff'>♓</span><span style='color:#8c9eff'>魚座</span></span> × <span class='telem'><span style='color:#ff6b6b'>B型</span></span> × <span class='telem'><span class='ticon' style='color:#ffb7c5'>🐰</span><span style='color:#ffb7c5'>卯年</span></span></td><td class='rank-arrow'>›</td></tr>
@@ -1115,6 +1116,8 @@ function toggleRanks() {
   const open = rest.style.display === 'block';
   rest.style.display = open ? 'none' : 'block';
   btn.textContent = open ? '11位〜576位をすべて見る' : '11位〜576位を閉じる';
+  // 開いたときは上にも閉じるボタンを出す
+  document.getElementById('rank-toggle-top').style.display = open ? 'none' : 'block';
 }
 function lookup() {
   // 自分のランキングとラッキーカラー／アイテムは広告ゲート通過後に表示する。
@@ -1208,7 +1211,7 @@ function highlightRank(rank) {
   // ランキング内の該当行をハイライトする（結果表示内のラッキー情報が
   // 見えなくならないよう、自動スクロールはしない）
   document.querySelectorAll('tr.highlight').forEach(r => r.classList.remove('highlight'));
-  if (rank > 30 && document.getElementById('rank-rest').style.display !== 'block') toggleRanks();
+  if (rank > 10 && document.getElementById('rank-rest').style.display !== 'block') toggleRanks();
   const row = document.getElementById('rank-' + rank);
   if (row) row.classList.add('highlight');
 }
