@@ -941,8 +941,6 @@ function showPart2() {
   document.getElementById('gate-card').style.display = 'none';
   const lb = document.getElementById('lookup-btn');
   if (lb) lb.textContent = '調べる';
-  const rb = document.getElementById('registered-btn');
-  if (rb) rb.textContent = 'あなたのランキングを見る';
   const ob = document.getElementById('other-lookup-btn');
   if (ob) ob.textContent = '調べる';
   // 著名人はゲート通過だけでは表示せず、専用ボタンを押してから表示する
@@ -1053,7 +1051,9 @@ function registeredLookup() {
   document.getElementById('birth').value = p.birth;
   document.getElementById('blood').value = p.blood;
   document.getElementById('result').innerHTML = '';
-  requestGate('lookup');
+  // 「あなたのランキングを見る」は押すたびに広告を挟む
+  pendingGateAction = 'lookup';
+  openGate();
 }
 function editProfile() {
   const p = loadProfile();
@@ -1133,7 +1133,9 @@ function lookup() {
     showRegisteredView({birth, blood});
   }
   document.getElementById('result').innerHTML = '';
-  requestGate('lookup');
+  // 「あなたのランキングを見る」は押すたびに広告を挟む
+  pendingGateAction = 'lookup';
+  openGate();
 }
 function buildResult(v, blood, own) {
   // 生年月日から星座・干支を求めて、タイプ指定検索と共通の結果HTMLを作る
