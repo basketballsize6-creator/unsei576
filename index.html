@@ -147,7 +147,10 @@ z-index:90;align-items:flex-start;justify-content:center;padding:16px;
 overflow-y:auto}
 .rank-detail-box{background:#221b4a;border-radius:16px;padding:8px 16px 20px;
 max-width:560px;width:100%;margin:auto 0}
-.rank-detail-close{display:block;margin:16px auto 0;cursor:pointer}
+".rank-detail-close{display:block;margin:16px auto 0;cursor:pointer}
+.rank-detail-x{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;
+border-radius:50%;border:none;background:#ffd75e;color:#241a4d;font-size:1.2rem;
+cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 @media (max-width:560px){.pro-grid{grid-template-columns:1fr}}
 #to-top{position:fixed;right:16px;bottom:20px;z-index:60;width:52px;height:52px;
 border-radius:50%;border:none;background:#ffd75e;color:#241a4d;font-size:1.3rem;
@@ -910,6 +913,7 @@ box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;display:none}
 <div id="rank-detail-modal" role="dialog" aria-modal="true" aria-label="タイプ詳細"
 onclick="if(event.target===this)closeRankDetail()">
 <div class="rank-detail-box">
+<button class="rank-detail-x" aria-label="閉じる" onclick="closeRankDetail()">✕</button>
 <div id="rank-detail-content"></div>
 <button class="btn rank-detail-close" onclick="closeRankDetail()">閉じる</button>
 </div>
