@@ -127,6 +127,7 @@ font-size:clamp(.72rem,3.3vw,.95rem);padding:10px 2px}
 font-size:.9rem;text-decoration:underline;padding:4px 8px}
 #rank-rest{display:none} tr.highlight td{background:#7a2a5e;color:#ffd75e;font-weight:bold}
 .rank-toggle{display:block;margin:14px auto 4px;cursor:pointer}
+.axis-body{display:none}
 /* ランキング各行はタップ可能（押すとそのタイプの詳細を広告ゲート経由で表示）。
    右端の › とホバー／タップ時の背景で押せることを示す */
 tr.rank-row{cursor:pointer}
@@ -789,7 +790,8 @@ max-width:560px;width:100%;margin:auto 0}
 </div>
 
 <div class="card"><h2>⭐ 星座だけの集計順位</h2>
-<table><tr><td>1位</td><td><span class='telem'><span class='ticon' style='color:#8c9eff'>♓</span><span style='color:#8c9eff'>魚座</span></span></td></tr>
+<button class="btn rank-toggle" id="axis-sign-toggle" onclick="toggleAxis('axis-sign')">星座の順位を見る</button>
+<div id="axis-sign" class="axis-body"><table><tr><td>1位</td><td><span class='telem'><span class='ticon' style='color:#8c9eff'>♓</span><span style='color:#8c9eff'>魚座</span></span></td></tr>
 <tr><td>2位</td><td><span class='telem'><span class='ticon' style='color:#ce93d8'>♏</span><span style='color:#ce93d8'>蠍座</span></span></td></tr>
 <tr><td>3位</td><td><span class='telem'><span class='ticon' style='color:#ffe14d'>♊</span><span style='color:#ffe14d'>双子座</span></span></td></tr>
 <tr><td>4位</td><td><span class='telem'><span class='ticon' style='color:#ff7a45'>♐</span><span style='color:#ff7a45'>射手座</span></span></td></tr>
@@ -800,7 +802,29 @@ max-width:560px;width:100%;margin:auto 0}
 <tr><td>9位</td><td><span class='telem'><span class='ticon' style='color:#ffb300'>♌</span><span style='color:#ffb300'>獅子座</span></span></td></tr>
 <tr><td>10位</td><td><span class='telem'><span class='ticon' style='color:#ff5252'>♈</span><span style='color:#ff5252'>牡羊座</span></span></td></tr>
 <tr><td>11位</td><td><span class='telem'><span class='ticon' style='color:#4dd0e1'>♒</span><span style='color:#4dd0e1'>水瓶座</span></span></td></tr>
-<tr><td>12位</td><td><span class='telem'><span class='ticon' style='color:#7fd4ff'>♎</span><span style='color:#7fd4ff'>天秤座</span></span></td></tr></table></div>
+<tr><td>12位</td><td><span class='telem'><span class='ticon' style='color:#7fd4ff'>♎</span><span style='color:#7fd4ff'>天秤座</span></span></td></tr></table></div></div>
+
+<div class="card"><h2>🐭 干支だけの集計順位</h2>
+<button class="btn rank-toggle" id="axis-eto-toggle" onclick="toggleAxis('axis-eto')">干支の順位を見る</button>
+<div id="axis-eto" class="axis-body"><table><tr><td>1位</td><td><span class='telem'><span class='ticon' style='color:#ffb7c5'>🐰</span><span style='color:#ffb7c5'>卯年</span></span></td></tr>
+<tr><td>2位</td><td><span class='telem'><span class='ticon' style='color:#e07a5f'>🐴</span><span style='color:#e07a5f'>午年</span></span></td></tr>
+<tr><td>3位</td><td><span class='telem'><span class='ticon' style='color:#c2a284'>🐵</span><span style='color:#c2a284'>申年</span></span></td></tr>
+<tr><td>4位</td><td><span class='telem'><span class='ticon' style='color:#ffd75e'>🐔</span><span style='color:#ffd75e'>酉年</span></span></td></tr>
+<tr><td>5位</td><td><span class='telem'><span class='ticon' style='color:#f0e0c0'>🐑</span><span style='color:#f0e0c0'>未年</span></span></td></tr>
+<tr><td>6位</td><td><span class='telem'><span class='ticon' style='color:#ff9a3d'>🐯</span><span style='color:#ff9a3d'>寅年</span></span></td></tr>
+<tr><td>7位</td><td><span class='telem'><span class='ticon' style='color:#2ee6a8'>🐲</span><span style='color:#2ee6a8'>辰年</span></span></td></tr>
+<tr><td>8位</td><td><span class='telem'><span class='ticon' style='color:#a1887f'>🐷</span><span style='color:#a1887f'>亥年</span></span></td></tr>
+<tr><td>9位</td><td><span class='telem'><span class='ticon' style='color:#26a69a'>🐍</span><span style='color:#26a69a'>巳年</span></span></td></tr>
+<tr><td>10位</td><td><span class='telem'><span class='ticon' style='color:#d2a35f'>🐶</span><span style='color:#d2a35f'>戌年</span></span></td></tr>
+<tr><td>11位</td><td><span class='telem'><span class='ticon' style='color:#c98a5a'>🐮</span><span style='color:#c98a5a'>丑年</span></span></td></tr>
+<tr><td>12位</td><td><span class='telem'><span class='ticon' style='color:#b8b8c4'>🐭</span><span style='color:#b8b8c4'>子年</span></span></td></tr></table></div></div>
+
+<div class="card"><h2>🩸 血液型だけの集計順位</h2>
+<button class="btn rank-toggle" id="axis-blood-toggle" onclick="toggleAxis('axis-blood')">血液型の順位を見る</button>
+<div id="axis-blood" class="axis-body"><table><tr><td>1位</td><td><span class='telem'><span style='color:#b07fff'>AB型</span></span></td><td>★★★★★</td></tr>
+<tr><td>2位</td><td><span class='telem'><span style='color:#ff6b6b'>B型</span></span></td><td>★★★★</td></tr>
+<tr><td>3位</td><td><span class='telem'><span style='color:#4da3ff'>A型</span></span></td><td>★★</td></tr>
+<tr><td>4位</td><td><span class='telem'><span style='color:#ffca28'>O型</span></span></td><td>★</td></tr></table></div></div>
 </div><!-- /#part2 -->
 
 <div class="card"><h2>💬 もっと詳しく知りたい人へ</h2>
@@ -1044,6 +1068,13 @@ function deleteProfile() {
   showLookupForm();
 }
 initProfile();
+function toggleAxis(id) {
+  const body = document.getElementById(id);
+  const btn = document.getElementById(id + '-toggle');
+  const open = body.style.display === 'block';
+  body.style.display = open ? 'none' : 'block';
+  btn.textContent = btn.textContent.replace(open ? 'を閉じる' : 'を見る', open ? 'を見る' : 'を閉じる');
+}
 function toggleRanks() {
   const rest = document.getElementById('rank-rest');
   const btn = document.getElementById('rank-toggle');
