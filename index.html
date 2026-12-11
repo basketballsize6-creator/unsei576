@@ -958,7 +958,7 @@ function runGateAction(action) {
   if (action === 'lookup') { doLookup(); return; }
   if (action === 'other-lookup') { doOtherLookup(); return; }
   showPart2();
-  else if (action === 'rank-detail') showRankDetail(pendingRankDetail);
+  if (action === 'rank-detail') showRankDetail(pendingRankDetail);
   else if (action && action.startsWith('axis:')) openAxis(action.slice(5));
   else if (action && action.endsWith('-celeb')) showCelebrities(action);
   else document.getElementById('part2').scrollIntoView({behavior: 'smooth'});
