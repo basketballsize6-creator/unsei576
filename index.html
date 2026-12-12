@@ -54,7 +54,7 @@ table{width:100%;border-collapse:collapse} td{padding:6px 8px;border-bottom:1px 
 .chip{display:inline-block;background:#3a3170;border-radius:999px;padding:4px 12px;margin:3px}
 .lucky-one{display:inline-block;background:#3a3170;border-radius:999px;padding:8px 24px;
 margin:4px 0;font-size:1.35rem;font-weight:bold;color:#ffd75e}
-.ad{border:1px dashed #6b5fb5;border-radius:12px;padding:24px;text-align:center;color:#b9b0e8}
+.ad{display:none;border:1px dashed #6b5fb5;border-radius:12px;padding:24px;text-align:center;color:#b9b0e8}
 .btn{display:inline-block;background:#ffd75e;color:#241a4d;font-weight:bold;border-radius:999px;
 padding:10px 22px;text-decoration:none;margin:4px}
 .shop a{background:#3a3170;color:#f2efff}
@@ -188,35 +188,35 @@ box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;display:none}
 <div class="card"><h2>🔍 あなたの順位を調べる</h2>
 <div id="registered-view" style="display:none">
 <p id="registered-summary"></p>
-<button class="btn" id="registered-btn" onclick="registeredLookup()">広告を見てあなたのランキングを見る</button>
+<button class="btn" id="registered-btn" onclick="registeredLookup()">あなたのランキングを見る</button>
 <div class="profile-links">
 <button onclick="editProfile()">登録を変更する</button>
 <button onclick="deleteProfile()">登録を削除する</button>
 </div>
 </div>
 <div id="lookup-form">
-<p class="small">生年月日と血液型を入れてボタンを押すと、短い広告のあとにあなたのランキングと、自分のタイプ専用のラッキーカラー／アイテム（今日・明日の分）が表示されます。</p>
+<p class="small">生年月日と血液型を入れてボタンを押すと、あなたのランキングと、自分のタイプ専用のラッキーカラー／アイテム（今日・明日の分）が表示されます。</p>
 <label class="form-row"><span class="form-label">生年月日</span><input type="date" id="birth"></label>
 <label class="form-row"><span class="form-label">血液型</span><select id="blood"><option>A</option><option>B</option><option>O</option><option>AB</option></select></label>
 <label class="register-row" id="register-row"><input type="checkbox" id="register-check" checked>
 この生年月日と血液型を登録して、次回からボタン1つで見る</label>
 <p class="small" id="register-note">登録情報はこのブラウザにだけ保存されます（サーバーには送信されません）。</p>
-<button id="lookup-btn" onclick="lookup()">広告を見て結果を見る</button>
+<button id="lookup-btn" onclick="lookup()">結果を見る</button>
 <span id="edit-cancel" style="display:none"><button class="gate-cancel" onclick="cancelEdit()">キャンセル</button></span>
 </div>
 <div id="result"></div></div>
 
 <div class="card"><h2>🎯 タイプを指定して調べる</h2>
-<p class="small">星座・血液型・干支を選ぶと、短い広告のあとにそのタイプのランキングと、そのタイプ専用のラッキーカラー／アイテムが表示されます。選んだ内容は登録されません。</p>
+<p class="small">星座・血液型・干支を選ぶと、そのタイプのランキングと、そのタイプ専用のラッキーカラー／アイテムが表示されます。選んだ内容は登録されません。</p>
 <label class="form-row"><span class="form-label">星座</span><select id="other-sign"><option value=''>選択してください</option><option value='牡羊座'>♈牡羊座</option><option value='牡牛座'>♉牡牛座</option><option value='双子座'>♊双子座</option><option value='蟹座'>♋蟹座</option><option value='獅子座'>♌獅子座</option><option value='乙女座'>♍乙女座</option><option value='天秤座'>♎天秤座</option><option value='蠍座'>♏蠍座</option><option value='射手座'>♐射手座</option><option value='山羊座'>♑山羊座</option><option value='水瓶座'>♒水瓶座</option><option value='魚座'>♓魚座</option></select></label>
 <label class="form-row"><span class="form-label">血液型</span><select id="other-blood"><option value=''>選択してください</option><option value='A'>A型</option><option value='B'>B型</option><option value='O'>O型</option><option value='AB'>AB型</option></select></label>
 <label class="form-row"><span class="form-label">干支</span><select id="other-eto"><option value=''>選択してください</option><option value='子'>🐭子年</option><option value='丑'>🐮丑年</option><option value='寅'>🐯寅年</option><option value='卯'>🐰卯年</option><option value='辰'>🐲辰年</option><option value='巳'>🐍巳年</option><option value='午'>🐴午年</option><option value='未'>🐑未年</option><option value='申'>🐵申年</option><option value='酉'>🐔酉年</option><option value='戌'>🐶戌年</option><option value='亥'>🐷亥年</option></select></label>
-<button id="other-lookup-btn" onclick="otherLookup()">広告を見て結果を見る</button>
+<button id="other-lookup-btn" onclick="otherLookup()">結果を見る</button>
 <div id="other-result"></div></div>
 
 <div class="card gate-card" id="gate-card">
-<p>576タイプの全ランキングは、短い広告を見たあとに表示されます。</p>
-<button class="btn gate-btn" onclick="requestGate('ranking')">広告を見て576タイプ ランキングを見る</button>
+
+<button class="btn gate-btn" onclick="requestGate('ranking')">576タイプ ランキングを見る</button>
 </div>
 
 <div class="ad">広告枠</div>
@@ -975,9 +975,9 @@ function runGateAction(action) {
   else document.getElementById('part2').scrollIntoView({behavior: 'smooth'});
 }
 function requestGate(action) {
-  // 1日1回ではなく、押すたびに広告を挟む
+  // 広告審査通過まではゲートなしで即表示（通過後は openGate() に戻す）
   pendingGateAction = action;
-  openGate();
+  runGateAction(action);
 }
 function revealCelebrities(id) { requestGate(id); }
 function openGate() {
