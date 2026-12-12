@@ -219,7 +219,6 @@ box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;display:none}
 <button class="btn gate-btn" onclick="requestGate('ranking')">576タイプ ランキングを見る</button>
 </div>
 
-<div class="ad">広告枠</div>
 
 <div id="part2">
 <div class="card"><h2>576タイプ ランキング</h2>
@@ -817,7 +816,6 @@ box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;display:none}
 <p class="small">PR</p></div>
 </div></div>
 
-<div class="ad">広告枠</div>
 
 <div class="card"><h2>⭐ 星座だけの集計順位</h2>
 <button class="btn rank-toggle" id="axis-sign-toggle" onclick="toggleAxis('axis-sign')">星座の順位を見る</button>
@@ -887,24 +885,7 @@ box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;display:none}
 運勢576（unsei576.com）— 星座×血液型×干支576タイプの今日の運勢ランキング</p>
 </div>
 
-<!-- リワード広告ゲート: 続きを見る前に動画広告を表示する。
-     実際の動画広告配信には公開後の広告ネットワーク審査が必要なため、
-     現状は枠と導線のみ。公開後に下の .gate-ad-slot の中身を
-     広告ネットワークの実コードに差し替え、広告終了イベントで
-     enableGateContinue() を呼ぶ形にすること -->
-<div id="gate-modal" role="dialog" aria-modal="true" aria-label="広告">
-<div class="gate-box">
-<span class="gate-ad-label">広告</span>
-<div class="gate-ad-slot">
-<!-- ▼ リワード動画広告コード差し替え位置 ▼ -->
-<p>動画広告枠</p>
-<p id="gate-countdown">広告を再生中… あと5秒</p>
-<!-- ▲ リワード動画広告コード差し替え位置 ▲ -->
-</div>
-<button class="btn" id="gate-continue" disabled onclick="passGate()">続きを見る</button>
-<br><button class="gate-cancel" onclick="closeGate()">閉じる</button>
-</div>
-</div>
+<!-- 広告枠・リワード広告ゲートは2026-12-13に削除済み。復活手順はREADME「広告の配置」参照 -->
 <!-- ランキング行タップ時のタイプ詳細（検索結果カードと同じ形）。
      中身はJSの showRankDetail() が buildTypeResult() で生成する -->
 <div id="rank-detail-modal" role="dialog" aria-modal="true" aria-label="タイプ詳細"
@@ -973,6 +954,9 @@ function requestGate(action) {
 }
 function revealCelebrities(id) { requestGate(id); }
 function openGate() {
+  // 広告削除中（2026-12-13）: 呼ばれても広告を出さず即表示する。
+  // 復活時はこの2行を消し、ゲートモーダルHTMLを戻す（README参照）
+  runGateAction(pendingGateAction); return;
   const modal = document.getElementById('gate-modal');
   const btn = document.getElementById('gate-continue');
   const cd = document.getElementById('gate-countdown');
@@ -1056,9 +1040,8 @@ function registeredLookup() {
   document.getElementById('birth').value = p.birth;
   document.getElementById('blood').value = p.blood;
   document.getElementById('result').innerHTML = '';
-  // 「あなたのランキングを見る」は押すたびに広告を挟む
-  pendingGateAction = 'lookup';
-  openGate();
+  // 広告削除中（2026-12-13）: ゲートなしで即表示
+  requestGate('lookup');
 }
 function editProfile() {
   const p = loadProfile();
@@ -1113,9 +1096,8 @@ function toggleAxis(id) {
     btn.textContent = btn.textContent.replace('を閉じる', 'を見る');
     return;
   }
-  // 星座・干支・血液型の順位も、開くたびに広告を挟む
-  pendingGateAction = 'axis:' + id;
-  openGate();
+  // 広告削除中（2026-12-13）: ゲートなしで即表示
+  requestGate('axis:' + id);
 }
 function toggleRanks() {
   const rest = document.getElementById('rank-rest');
@@ -1145,9 +1127,8 @@ function lookup() {
     showRegisteredView({birth, blood});
   }
   document.getElementById('result').innerHTML = '';
-  // 「あなたのランキングを見る」は押すたびに広告を挟む
-  pendingGateAction = 'lookup';
-  openGate();
+  // 広告削除中（2026-12-13）: ゲートなしで即表示
+  requestGate('lookup');
 }
 function buildResult(v, blood, own) {
   // 生年月日から星座・干支を求めて、タイプ指定検索と共通の結果HTMLを作る
