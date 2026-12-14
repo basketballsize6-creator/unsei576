@@ -28,7 +28,11 @@ letter-spacing:.14em;text-shadow:0 0 14px rgba(255,205,64,.9)}
 white-space:nowrap;letter-spacing:-.01em;
 text-shadow:0 2px 16px rgba(255,205,64,.45)}
 .hero .sub{font-size:clamp(.78rem,3.5vw,.92rem);color:#cfc8ee;opacity:.72;margin-top:5px}
-.hero-celeb-wrap{margin-top:14px}
+.hero-celeb-wrap{margin-top:10px}
+.hero-celeb-wrap .celeb-btn{font-size:.85rem;padding:6px 16px}
+.share-box.small{margin-top:14px}
+.share-btns.small{grid-template-columns:1fr 1fr 1fr;max-width:420px;margin:auto}
+.share-btns.small .btn{font-size:.85rem;padding:6px 4px}
 .hero-celeb{margin-top:10px;font-size:.95rem;color:#ffe9a8}
 .celeb-btn{font-size:.95rem;padding:9px 18px;cursor:pointer}
 .share-box{margin-top:14px;text-align:center}
@@ -174,6 +178,7 @@ box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;display:none}
 </div>
 <div class="sub">2位 <span class='telem'><span class='ticon' style='color:#ff7a45'>♐</span><span style='color:#ff7a45'>射手座</span></span> × <span class='telem'><span style='color:#b07fff'>AB型</span></span> × <span class='telem'><span class='ticon' style='color:#c98a5a'>🐮</span><span style='color:#c98a5a'>丑年</span></span></div>
 <div class="sub">3位 <span class='telem'><span class='ticon' style='color:#ff7a45'>♐</span><span style='color:#ff7a45'>射手座</span></span> × <span class='telem'><span style='color:#b07fff'>AB型</span></span> × <span class='telem'><span class='ticon' style='color:#ff9a3d'>🐯</span><span style='color:#ff9a3d'>寅年</span></span></div>
+<div class='share-box small'><div class='share-btns small'><button class='btn share-img' onclick="shareResultImage('射手座','AB','子',1)">📤 画像</button><button class='btn share-x' onclick="shareToX('射手座','AB','子',1)">𝕏 X</button><button class='btn share-line' onclick="shareToLine('射手座','AB','子',1)">LINE</button></div></div>
 <div class='hero-celeb-wrap'><button class='btn celeb-btn' id='hero-celeb-btn' onclick="revealCelebrities('hero-celeb')">⭐ 同じタイプの著名人を見る</button><div class='hero-celeb' id='hero-celeb' style='display:none'>今日の最強タイプと同じ著名人: TARAKO、谷村新司、武田真治、美山加恋、春野寿美礼</div></div>
 </div>
 
