@@ -42,7 +42,8 @@ text-shadow:0 2px 16px rgba(255,205,64,.45)}
 .share-btns.small{grid-template-columns:1fr 1fr 1fr;max-width:420px;margin:auto}
 .share-btns.small .btn{font-size:.85rem;padding:6px 4px}
 .hero-celeb{margin-top:10px;font-size:.95rem;color:#ffe9a8}
-.celeb-btn{font-size:.95rem;padding:9px 18px;cursor:pointer}
+.celeb-btn{font-size:.85rem;padding:6px 16px;cursor:pointer}
+.type-page-btn{display:block;margin:16px auto 4px;padding:16px 22px;font-size:1.15rem;text-align:center;box-sizing:border-box}
 .share-box{margin-top:14px;text-align:center}
 .share-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .share-btns .btn{margin:0;text-align:center;box-sizing:border-box;padding:10px 6px;cursor:pointer}
@@ -1317,12 +1318,12 @@ function buildTypeResult(sign, blood, eto, own, celebId) {
       + `<button class="btn celeb-btn" id="${celebId}-btn" onclick="revealCelebrities('${celebId}')">⭐ ${celebLabel}を見る</button>`
       + `<div id="${celebId}" style="display:none"><p>${celebLabel}: ${celeb.join('、')}</p></div></div>`;
   }
-  html += `<div class="share-box"><p><strong>結果をシェアする</strong></p>`
-    + `<div class="share-btns">`
-    + `<button class="btn share-img" onclick="shareResultImage('${sign}','${blood}','${eto}',${t.rank})">📤 画像をシェア</button>`
-    + `<button class="btn share-x" onclick="shareToX('${sign}','${blood}','${eto}',${t.rank})">𝕏でシェア</button>`
-    + `<button class="btn share-line" onclick="shareToLine('${sign}','${blood}','${eto}',${t.rank})">LINEでシェア</button>`
-    + `</div><p class="small"><a href="/types/${typeSlug(sign, blood, eto)}.html">このタイプのページを見る</a></p></div>`;
+  html += `<div class="share-box small"><p><strong>結果をシェアする</strong></p>`
+    + `<div class="share-btns small">`
+    + `<button class="btn share-img" onclick="shareResultImage('${sign}','${blood}','${eto}',${t.rank})">📤 画像</button>`
+    + `<button class="btn share-x" onclick="shareToX('${sign}','${blood}','${eto}',${t.rank})">𝕏</button>`
+    + `<button class="btn share-line" onclick="shareToLine('${sign}','${blood}','${eto}',${t.rank})">LINE</button>`
+    + `</div><a class="btn type-page-btn" href="/types/${typeSlug(sign, blood, eto)}.html">このタイプのページを見る</a></div>`;
   return {html, rank: t.rank};
 }
 function highlightRank(rank) {
