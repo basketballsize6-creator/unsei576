@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://unsei576.com/sitemap.xml
