@@ -114,27 +114,43 @@ function makeShareCanvas(sign, blood, eto, rank) {
   x.fillText('運勢576', 540, 130);
   x.fillStyle = '#cfc8ff';
   x.font = '40px sans-serif';
-  x.fillText(PERSONAL.todayLabel.replace('今日（', '').replace('）', '') + ' の運勢', 540, 200);
-  x.font = 'bold 58px sans-serif';
-  x.fillStyle = COLORS.sign[sign] || '#fff';
-  x.fillText((ICONS.sign[sign] || '') + sign, 540, 330);
-  x.fillStyle = COLORS.blood[blood] || '#fff';
-  x.fillText(blood + '型', 540, 420);
-  x.fillStyle = COLORS.eto[eto] || '#fff';
-  x.fillText((ICONS.eto[eto] || '') + eto + '年', 540, 510);
+  const dateLabel = PERSONAL.todayLabel.replace(/^今日（(.+?)・(.+?)）$/, '$1（$2）');
+  x.fillText(dateLabel + 'の運勢', 540, 200);
+  // 星座×血液型×干支を横並び1行に（色は各要素のイメージカラー）
+  const segs = [
+    {t: (ICONS.sign[sign] || '') + sign, c: COLORS.sign[sign] || '#fff'},
+    {t: ' × ', c: '#cfc8ff'},
+    {t: blood + '型', c: COLORS.blood[blood] || '#fff'},
+    {t: ' × ', c: '#cfc8ff'},
+    {t: (ICONS.eto[eto] || '') + eto + '年', c: COLORS.eto[eto] || '#fff'},
+  ];
+  let typeFont = 64;
+  x.font = 'bold ' + typeFont + 'px sans-serif';
+  let totalW = segs.reduce((a, s) => a + x.measureText(s.t).width, 0);
+  if (totalW > 960) {
+    typeFont = Math.floor(typeFont * 960 / totalW);
+    x.font = 'bold ' + typeFont + 'px sans-serif';
+    totalW = segs.reduce((a, s) => a + x.measureText(s.t).width, 0);
+  }
+  x.textAlign = 'left';
+  let cx = 540 - totalW / 2;
+  for (const s of segs) {
+    x.fillStyle = s.c;
+    x.fillText(s.t, cx, 350);
+    cx += x.measureText(s.t).width;
+  }
+  x.textAlign = 'center';
   x.fillStyle = '#f2efff';
   x.font = '44px sans-serif';
-  x.fillText('576タイプ中', 540, 620);
+  x.fillText('576タイプ中', 540, 500);
   x.fillStyle = '#ffd75e';
-  x.font = 'bold 190px sans-serif';
-  x.fillText(rank + '位', 540, 800);
+  x.font = 'bold 200px sans-serif';
+  x.fillText(rank + '位', 540, 700);
   const lk = (PERSONAL.today || {})[sign + '|' + blood + '|' + eto] || {};
   x.fillStyle = '#f2efff';
   x.font = '42px sans-serif';
-  const luckyLine = [lk.color ? 'ラッキーカラー：' + lk.color : '',
-                     lk.item ? 'ラッキーアイテム：' + lk.item : '']
-    .filter(Boolean).join('　');
-  if (luckyLine) x.fillText(luckyLine, 540, 900);
+  if (lk.color) x.fillText('ラッキーカラー：' + lk.color, 540, 820);
+  if (lk.item) x.fillText('ラッキーアイテム：' + lk.item, 540, 895);
   x.fillStyle = '#cfc8ff';
   x.font = '38px sans-serif';
   x.fillText('unsei576.com', 540, 1000);
