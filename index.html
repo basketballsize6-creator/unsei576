@@ -43,9 +43,10 @@ text-shadow:0 2px 16px rgba(255,205,64,.45)}
 .share-btns.small .btn{font-size:.85rem;padding:6px 4px}
 .hero-celeb{margin-top:10px;font-size:.95rem;color:#ffe9a8}
 .celeb-btn{font-size:.85rem;padding:6px 16px;cursor:pointer}
-.card.compact{padding:14px 18px;margin:12px 0}
-.card.compact h2{font-size:1.1rem;margin:0 0 8px}
-.card.compact .rank-toggle{font-size:.85rem;padding:6px 16px}
+.compact-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.card.compact{padding:14px 12px;margin:0}
+.card.compact h2{font-size:.95rem;margin:0 0 8px;white-space:normal}
+.card.compact .rank-toggle{font-size:.8rem;padding:6px 10px;white-space:nowrap}
 .type-page-btn{display:inline-block;margin:14px auto 4px;padding:6px 16px;font-size:.85rem;text-align:center;box-sizing:border-box}
 .share-box{margin-top:14px;text-align:center}
 .share-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
@@ -869,6 +870,7 @@ box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;display:none}
 </div><!-- /#part2 -->
 
 
+<div class="compact-row">
 <div class="card compact"><h2>🔮 運勢576の見方</h2>
 <button class="btn rank-toggle" onclick="toggleFold('guide-body',this,'見方を見る')">見方を見る</button>
 <div id="guide-body" style="display:none">
@@ -900,6 +902,7 @@ box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;display:none}
 <li><a href='https://uranaitv.jp/content/619866' target='_blank' rel='noopener'>占いTVニュース（明日の運勢・血液型別）</a></li></ul>
 <p class="small">集計日時: 2026-12-14 00:47</p>
 </div></div>
+</div><!-- /.compact-row -->
 
 <p class="small" style="text-align:center">公式SNS: <a href="https://www.instagram.com/unsei576/" target="_blank" rel="noopener">Instagram</a> ／ <a href="https://www.threads.com/@unsei576" target="_blank" rel="noopener">Threads</a> ／ <a href="https://x.com/unsei576" target="_blank" rel="noopener">X</a> ／ <a href="https://note.com/unsei576" target="_blank" rel="noopener">note</a><br>
 <a href="about.html">このサイトについて</a> ／ <a href="privacy.html">プライバシーポリシー</a><br>
