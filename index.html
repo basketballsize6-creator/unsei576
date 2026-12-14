@@ -43,6 +43,9 @@ text-shadow:0 2px 16px rgba(255,205,64,.45)}
 .share-btns.small .btn{font-size:.85rem;padding:6px 4px}
 .hero-celeb{margin-top:10px;font-size:.95rem;color:#ffe9a8}
 .celeb-btn{font-size:.85rem;padding:6px 16px;cursor:pointer}
+.card.compact{padding:14px 18px;margin:12px 0}
+.card.compact h2{font-size:1.1rem;margin:0 0 8px}
+.card.compact .rank-toggle{font-size:.85rem;padding:6px 16px}
 .type-page-btn{display:inline-block;margin:14px auto 4px;padding:6px 16px;font-size:.85rem;text-align:center;box-sizing:border-box}
 .share-box{margin-top:14px;text-align:center}
 .share-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
@@ -866,7 +869,7 @@ box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;display:none}
 </div><!-- /#part2 -->
 
 
-<div class="card"><h2>🔮 運勢576の見方</h2>
+<div class="card compact"><h2>🔮 運勢576の見方</h2>
 <button class="btn rank-toggle" onclick="toggleFold('guide-body',this,'見方を見る')">見方を見る</button>
 <div id="guide-body" style="display:none">
 <p>運勢576は、無料占いサイト20件の星座ランキングを深夜0時に集計し、干支ランキングと血液型の評価を合成して、星座×血液型×干支の576タイプすべての順位を出すサイトです。1つのサイトの占いだけでは「そのサイトの占い師の見立て」ですが、たくさんのサイトの順位を集めると、多くの占いで共通して運勢が強いとされるタイプが見えてきます。</p>
@@ -874,7 +877,7 @@ box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;display:none}
 <p>星座だけ・干支だけ・血液型だけの集計順位も見られます。自分のタイプの順位と合わせて見ると、今日の運勢がどの要素で決まっているのかが分かります。占いは楽しむための目安です。大事な判断は、順位だけでなく自分の状況に合わせて決めてください。</p>
 </div></div>
 
-<div class="card"><h2>📰 集計の仕組みと出典</h2>
+<div class="card compact"><h2>📰 集計の仕組みと出典</h2>
 <button class="btn rank-toggle" onclick="toggleFold('sources-body',this,'仕組みと出典を見る')">仕組みと出典を見る</button>
 <div id="sources-body" style="display:none">
 <p>各サイトの12星座ランキングを集計し、干支ランキングと血液型の補正を合成して順位を決めています。順位が完全に一致するサイト同士は供給元が同じとみなし、合わせて1票として数えます。ラッキーカラー／アイテムは全員共通のものは表示せず、順位検索で表示される「あなたのラッキーカラー＆アイテム」として、自分のタイプ専用のものだけを表示します。これはあなたの星座についての集計に、干支ごとのラッキーカラー・開運小物を合わせて集計したものです。「今日のラッキー」は前日に「明日のラッキー」として集計したものをそのまま表示するので、前日に見た明日の分と当日の分は必ず同じになります。「同じタイプの著名人」はWikidataの公開データ（生年月日・血液型）から、星座・血液型・干支が一致する著名人を知名度順に表示しています。占いの文章は転載せず、順位とラッキー情報の名前だけを集計しています。</p>
