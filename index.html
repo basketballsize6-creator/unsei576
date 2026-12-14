@@ -186,7 +186,7 @@ box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;display:none}
 </div>
 <div class="sub">2位 <span class='telem'><span class='ticon' style='color:#ff7a45'>♐</span><span style='color:#ff7a45'>射手座</span></span> × <span class='telem'><span style='color:#b07fff'>AB型</span></span> × <span class='telem'><span class='ticon' style='color:#c98a5a'>🐮</span><span style='color:#c98a5a'>丑年</span></span></div>
 <div class="sub">3位 <span class='telem'><span class='ticon' style='color:#ff7a45'>♐</span><span style='color:#ff7a45'>射手座</span></span> × <span class='telem'><span style='color:#b07fff'>AB型</span></span> × <span class='telem'><span class='ticon' style='color:#ff9a3d'>🐯</span><span style='color:#ff9a3d'>寅年</span></span></div>
-<div class='share-box small'><div class='share-btns small'><button class='btn share-img' onclick="shareResultImage('射手座','AB','子',1)">📤 画像</button><button class='btn share-x' onclick="shareToX('射手座','AB','子',1)">X</button><button class='btn share-line' onclick="shareToLine('射手座','AB','子',1)">LINE</button></div></div>
+<div class='share-box small'><div class='share-btns small'><button class='btn share-img' onclick="shareResultImage('射手座','AB','子',1)">📤 画像</button><button class='btn share-x' onclick="shareToX('射手座','AB','子',1)">𝕏</button><button class='btn share-line' onclick="shareToLine('射手座','AB','子',1)">LINE</button></div></div>
 <div class='hero-celeb-wrap'><button class='btn celeb-btn' id='hero-celeb-btn' onclick="revealCelebrities('hero-celeb')">⭐ 同じタイプの著名人を見る</button><div class='hero-celeb' id='hero-celeb' style='display:none'>今日の最強タイプと同じ著名人: TARAKO、谷村新司、武田真治、美山加恋、春野寿美礼</div></div>
 </div>
 
@@ -1320,7 +1320,7 @@ function buildTypeResult(sign, blood, eto, own, celebId) {
   html += `<div class="share-box"><p><strong>結果をシェアする</strong></p>`
     + `<div class="share-btns">`
     + `<button class="btn share-img" onclick="shareResultImage('${sign}','${blood}','${eto}',${t.rank})">📤 画像をシェア</button>`
-    + `<button class="btn share-x" onclick="shareToX('${sign}','${blood}','${eto}',${t.rank})">Xでシェア</button>`
+    + `<button class="btn share-x" onclick="shareToX('${sign}','${blood}','${eto}',${t.rank})">𝕏でシェア</button>`
     + `<button class="btn share-line" onclick="shareToLine('${sign}','${blood}','${eto}',${t.rank})">LINEでシェア</button>`
     + `</div><p class="small"><a href="/types/${typeSlug(sign, blood, eto)}.html">このタイプのページを見る</a></p></div>`;
   return {html, rank: t.rank};
