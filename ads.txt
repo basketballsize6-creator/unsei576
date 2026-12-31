@@ -1,1 +1,2 @@
 google.com, pub-3303677570350438, DIRECT, f08c47fec0942fa0
+adm.shinobi.jp,234392,DIRECT
